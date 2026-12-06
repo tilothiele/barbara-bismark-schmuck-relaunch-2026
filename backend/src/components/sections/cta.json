@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_sections_cta",
+  "info": {
+    "displayName": "Aufforderung",
+    "description": "Kurzer Aufruf mit Link, z. B. Besuchs- Hinweis.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "text": { "type": "text", "optional": true },
+    "buttonLabel": { "type": "string", "required": true },
+    "buttonUrl": { "type": "string", "required": true }
+  }
+}

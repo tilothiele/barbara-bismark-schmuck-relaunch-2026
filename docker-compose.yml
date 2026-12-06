@@ -1,0 +1,100 @@
+# Barbara Bismark — Relaunch 2026
+# Dienste:
+#   strapi    Backend (Strapi 5.65, Port 1337)
+#   web       Frontend (Next.js 15, Port 3000)
+#   postgres  PostgreSQL 16
+#
+# Start:   make up   (oder: docker compose up -d --build)
+# Seed:    make seed  (einmalig; legt Medien, Inhalte, Admin + read-only-Token an)
+#
+# Der Klartext des API-Tokens erscheint NUR beim Seed-Erstellungs-Run — in die
+# Variable STRAPI_TOKEN für „web" schreiben (siehe unten), sonst läuft das
+# Frontend gegen 401.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-barbara_bismark}
+      POSTGRES_DB: barbara_bismark
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strapi -d barbara_bismark"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  strapi:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: barbara-bismark-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: Barbara Bismark CMS
+      HOST: 0.0.0.0
+      PORT: "1337"
+      # --- Datenbank: postgres (Default hier; sqlite via DATABASE_CLIENT=sqlite)
+      DATABASE_CLIENT: postgresql
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_NAME: barbara_bismark
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-barbara_bismark}
+      # --- Secrets (in Produktion über .env/.env.prod setzen!)
+      APP_KEYS: ${APP_KEYS:-}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:-}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@barbara-bismark.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-aender-mich-2026}
+      # --- CORS: erlaubter Web-Host
+      ALLOW_ORIGIN: ${ALLOW_ORIGIN:-http://localhost:3000}
+    volumes:
+      - strapi_uploads:/app/public/uploads
+    ports:
+      - "1337:1337"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Beim Image-Build NICHT gegen das (noch laufende/compose-interne) Backend
+        # prerennern — die Seiten werden zur Laufzeit per ISR gefüllt.
+        STRAPI_HOSTS: "localhost,strapi,host.docker.internal"
+    image: barbara-bismark-frontend
+    restart: unless-stopped
+    depends_on:
+      strapi:
+        condition: service_healthy
+    environment:
+      STRAPI_URL: http://strapi:1337
+      # read-only-Token aus dem Seed-Output (erscheint einmalig im Seed-Log)
+      STRAPI_TOKEN: ${STRAPI_TOKEN:-}
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+volumes:
+  pg_data:
+  strapi_uploads:

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_sections_image_text",
+  "info": {
+    "displayName": "Bild + Text",
+    "description": "Bild neben Text, seitenweise umschaltbar.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "optional": true },
+    "text": { "type": "blocks", "required": true },
+    "image": { "type": "media", "required": true, "multiple": false, "allowedTypes": ["images"] },
+    "caption": { "type": "string", "optional": true },
+    "imagePosition": { "type": "enumeration", "enum": ["right", "left"], "default": "right" }
+  }
+}

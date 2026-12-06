@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_sections_collections",
+  "info": {
+    "displayName": "Kollektionen",
+    "description": "Listet alle veröffentlichten Kollektionen in Positionsreihenfolge.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "default": "Kollektionen" },
+    "intro": { "type": "text", "optional": true }
+  }
+}

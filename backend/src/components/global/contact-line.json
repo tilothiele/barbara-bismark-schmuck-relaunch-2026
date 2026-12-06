@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_global_contact_line",
+  "info": {
+    "displayName": "Zeile",
+    "innerCategory": "forms"
+  },
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

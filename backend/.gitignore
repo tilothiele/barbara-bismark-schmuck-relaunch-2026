@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+
+# build
+.output
+.strapi-client
+.env
+.env.local
+.env.*.local
+
+# logs
+logs
+*.log
+
+# tmp files and backups
+tmp*
+*.swp
+*backups*
+*.bak
+package-lock.json
+
+# local db
+.data

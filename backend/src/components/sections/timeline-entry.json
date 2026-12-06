@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_sections_timeline_entry",
+  "info": {
+    "displayName": "Zeitleisten-Eintrag",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "label": { "type": "string", "required": true, "description": "Zeitangabe links, z. B. „Seit 2011“." },
+    "text": { "type": "string", "required": true }
+  }
+}

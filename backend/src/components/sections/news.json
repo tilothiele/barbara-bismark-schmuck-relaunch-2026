@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_sections_news",
+  "info": {
+    "displayName": "Aktuelles",
+    "description": "Zeigt die neuesten Einträge aus „Aktuelles“ (neueste zuerst).",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "default": "Aktuelles" },
+    "limit": { "type": "integer", "default": 4 }
+  }
+}

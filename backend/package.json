@@ -1,0 +1,32 @@
+{
+  "name": "barbara-bismark-backend",
+  "private": true,
+  "description": "Strapi v5 backend für barbara-bismark-schmuck.de (Relaunch 2026)",
+  "author": {
+    "name": "Barbara Bismark"
+  },
+  "main": ".output/server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "strapi": "strapi",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "@strapi/strapi": "^5.65.0",
+    "better-sqlite3": "^11.10.0",
+    "knex": "^3.1.0",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "styled-components": "^6.7.0"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "license": "MIT"
+}

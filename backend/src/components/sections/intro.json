@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_sections_intro",
+  "info": {
+    "displayName": "Text",
+    "description": "Überschrift und Fließtext.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "optional": true },
+    "text": { "type": "blocks", "required": true }
+  }
+}

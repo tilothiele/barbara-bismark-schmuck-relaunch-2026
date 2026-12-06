@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_timeline",
+  "info": {
+    "displayName": "Zeitleiste",
+    "description": "Bemerkenswerte Abschnitte: linkes Jahr/Beschriftung, rechts Text.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "optional": true },
+    "entries": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sections.timeline-entry"
+    }
+  }
+}

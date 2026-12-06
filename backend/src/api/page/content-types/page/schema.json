@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Seite",
+    "description": "Inhaltsseiten. Jede Seite wird unter /<slug> ausgeliefert und besteht aus Sections (Dynamic Zone)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "unique": true,
+      "description": "URL-Pfad. home = Startseite."
+    },
+    "intro": {
+      "type": "blocks",
+      "optional": true,
+      "description": "Kurze Einleitung unter der Seitenüberschrift."
+    },
+    "body": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.intro",
+        "sections.image-text",
+        "sections.collections",
+        "sections.pieces",
+        "sections.timeline",
+        "sections.news",
+        "sections.cta",
+        "sections.contact"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "global.seo"
+    }
+  }
+}

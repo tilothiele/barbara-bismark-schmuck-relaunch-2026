@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "collections_api",
+  "info": {
+    "singularName": "collection",
+    "pluralName": "collections",
+    "displayName": "Kollektion",
+    "description": "Schmuck-Kollektionen wie Pflanzenabgüsse, Fundstücke, Farbe & Form. Sortierung über Position."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "unique": true },
+    "description": { "type": "blocks", "optional": true },
+    "cover": { "type": "media", "required": true, "multiple": false, "allowedTypes": ["images"] },
+    "position": { "type": "integer", "default": 10 },
+    "pieces": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::piece.piece",
+      "mappedBy": "collection"
+    },
+    "seo": { "type": "component", "repeatable": false, "component": "global.seo" }
+  }
+}

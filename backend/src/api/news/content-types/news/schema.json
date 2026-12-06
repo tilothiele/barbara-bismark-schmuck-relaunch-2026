@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_items",
+  "info": {
+    "singularName": "news",
+    "pluralName": "news-items",
+    "displayName": "Aktuelles",
+    "description": "Termine, Änderungen und Mitteilungen. Erscheint in der Section „Aktuelles“ (neueste zuerst)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "date": { "type": "date", "required": true },
+    "body": { "type": "text", "optional": true }
+  }
+}

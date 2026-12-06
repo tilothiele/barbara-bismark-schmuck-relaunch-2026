@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pieces",
+  "info": {
+    "singularName": "piece",
+    "pluralName": "pieces",
+    "displayName": "Schmuckstück",
+    "description": "Einzelnes Schmuckstück (Artikel). Titel + Material erscheinen als Museums-Label unter dem Bild."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "material": { "type": "string", "description": "Kurzform, z. B. „Gold, Gusshaut“." },
+    "image": { "type": "media", "required": true, "multiple": false, "allowedTypes": ["images"] },
+    "collection": { "type": "relation", "relation": "manyToOne", "target": "api::collection.collection", "inversedBy": "pieces" },
+    "position": { "type": "integer", "default": 10 },
+    "seo": { "type": "component", "repeatable": false, "component": "global.seo" }
+  }
+}

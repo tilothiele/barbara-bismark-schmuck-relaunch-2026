@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_pieces",
+  "info": {
+    "displayName": "Stückauswahl",
+    "description": "Wählt Schmuckstücke aus einer Kollektion (oder allen) aus.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "intro": { "type": "text", "optional": true },
+    "collection": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::collection.collection",
+      "optional": true
+    },
+    "limit": { "type": "integer", "default": 6 },
+    "linkLabel": { "type": "string", "optional": true, "description": "Text des Links zur Kollektion, wenn eine gewählt ist." },
+    "linkUrl": { "type": "string", "optional": true, "description": "Link-Ziel, z. B. /schmuck/fundstuecke. Ohne Angabe wird die gewählte Kollektion verlinkt." }
+  }
+}

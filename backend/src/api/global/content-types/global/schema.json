@@ -1,0 +1,70 @@
+{
+  "kind": "singleType",
+  "collectionName": "globals",
+  "info": {
+    "singularName": "global",
+    "pluralName": "globals",
+    "displayName": "Statische Inhalte",
+    "description": "Markenname, Anschrift, Telefon, Zeiten und Menü — wird in Kopf- und Fußzeile verwendet."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "brandName": {
+      "type": "string",
+      "required": true,
+      "default": "Barbara Bismark"
+    },
+    "brandSub": {
+      "type": "string",
+      "default": "Schmuckwerkstatt",
+      "description": "Kleiner Zusatz unter dem Markennamen."
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "description": "Original-Logo (Barbara Bismark · Schmuck) — wird in der Kopfzeile angezeigt."
+    },
+    "cityLine": {
+      "type": "string",
+      "description": "Orte-Zeile für Kopfzeile und Footer, z. B. „Krefeld, an der Alten Kirche“."
+    },
+    "street": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string",
+      "description": "PLZ + Ort."
+    },
+    "addressNote": {
+      "type": "string",
+      "description": "Orientierungshilfe unter der Adresse, z. B. „Gegenüber der Alten Kirche“."
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.contact-line"
+    },
+    "openingHours": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.contact-line",
+      "description": "Reguläre Öffnungszeiten je Zeile."
+    },
+    "footerNote": {
+      "type": "text",
+      "optional": true
+    },
+    "menu": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.nav-item",
+      "description": "Hauptnavigation, Reihenfolge frei entscheidbar. URLs wie /schmuck oder https://…"
+    }
+  }
+}

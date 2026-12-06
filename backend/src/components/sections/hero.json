@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_hero",
+  "info": {
+    "displayName": "Hero",
+    "description": "Aufmacher: große Überschrift, Einleitung, Einzelbild.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "kicker": { "type": "string", "description": "Kurze Infozeile darüber, z. B. „Schmuckwerkstatt · Krefeld“." },
+    "headline": { "type": "string", "required": true },
+    "lead": { "type": "text" },
+    "linkLabel": { "type": "string", "description": "Text des Links, z. B. „Kollektionen ansehen“." },
+    "linkUrl": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageCaption": { "type": "string", "optional": true }
+  }
+}

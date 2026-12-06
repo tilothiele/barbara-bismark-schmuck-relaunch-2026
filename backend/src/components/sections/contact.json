@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_sections_contact",
+  "info": {
+    "displayName": "Kontakt & Zeiten",
+    "description": "Zeigt Anschrift, Telefon und Öffnungszeiten aus den Statischen Inhalten.",
+    "innerCategory": "sections"
+  },
+  "attributes": {
+    "heading": { "type": "string", "default": "Besuch & Zeiten" },
+    "intro": { "type": "text", "optional": true }
+  }
+}
